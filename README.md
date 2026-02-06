@@ -284,3 +284,141 @@ java -jar backend-1.0.0.jar \
 ## License
 
 This project is provided as-is for educational and development purposes.
+
+## Styling: Bootstrap
+
+This project uses [Bootstrap 5](https://getbootstrap.com/) and [react-bootstrap](https://react-bootstrap.github.io/) for UI components and styling.
+
+- Tailwind CSS and PostCSS have been removed.
+- To customize Bootstrap, edit `frontend/src/bootstrap-overrides.css`.
+- Bootstrap CSS is imported in `frontend/src/main.tsx`.
+
+### Customizing Bootstrap
+
+To customize Bootstrap styles:
+
+1. Edit `frontend/src/bootstrap-overrides.css` to add your custom CSS rules.
+2. Use Bootstrap utility classes in your React components.
+3. Rebuild the frontend with `npm run build` to apply changes.
+
+### Development Workflow
+
+During development, the frontend uses Vite's hot module replacement (HMR) for instant updates. No need to rebuild the entire project for CSS changes.
+
+- Start the frontend dev server: `npm run dev`
+- Edit `frontend/src/bootstrap-overrides.css` or any component CSS file.
+- Save the changes, and the browser will automatically refresh with the updated styles.
+
+### Example Customizations
+
+To change the primary color and add custom spacing:
+
+```css
+/* frontend/src/bootstrap-overrides.css */
+
+:root {
+  --bs-primary: #007bff; /* Custom primary color */
+  --bs-spacing: 1rem;    /* Custom spacing unit */
+}
+
+/* Custom button styles */
+.btn-custom {
+  background-color: var(--bs-primary);
+  padding: var(--bs-spacing) var(--bs-spacing-2x);
+}
+```
+
+Use the custom class in your React components:
+
+```jsx
+import { Button } from 'react-bootstrap';
+
+function MyButton() {
+  return <Button className="btn-custom">Click Me</Button>;
+}
+```
+
+### Removing Bootstrap
+
+To remove Bootstrap and revert to default styles:
+
+- Uninstall Bootstrap and react-bootstrap packages:
+  ```bash
+  npm uninstall bootstrap react-bootstrap
+  ```
+- Remove Bootstrap imports from your project:
+  - Delete `frontend/src/bootstrap-overrides.css`.
+  - Remove `import 'bootstrap/dist/css/bootstrap.min.css';` from `frontend/src/main.tsx`.
+- Update your components to remove Bootstrap-specific code.
+
+### Troubleshooting Styling Issues
+
+- If styles are not applying, ensure your CSS file is correctly imported in `main.tsx`.
+- Check the browser's developer console for any CSS errors or conflicts.
+- Use the "Inspect" tool to debug element styles and overrides.
+
+### Performance Considerations
+
+- Custom CSS is purged and minified in production builds for optimal performance.
+- Avoid excessive CSS rules or complex selectors that may impact rendering speed.
+- Leverage Bootstrap's built-in classes and components for efficient styling.
+
+## Common Issues
+
+### Frontend not updating styles
+
+- Ensure you are editing the correct CSS file: `frontend/src/bootstrap-overrides.css`.
+- Check if the Vite dev server is running: `npm run dev`.
+- Try restarting the dev server to clear any caching issues.
+
+### Bootstrap components not rendering
+
+- Verify that you have installed `react-bootstrap` and its peer dependencies.
+- Ensure you are importing Bootstrap components correctly in your React files.
+- Check the browser console for any JavaScript errors related to component rendering.
+
+### Custom styles not applying
+
+- Make sure your custom CSS rules are not being overridden by Bootstrap defaults.
+- Use browser developer tools to inspect elements and debug CSS specificity issues.
+- Consider using `!important` as a last resort to force apply a style.
+
+### HMR not working
+
+- If hot module replacement (HMR) is not working, try the following:
+  - Ensure Vite is running in development mode: `npm run dev`.
+  - Check the terminal for any Vite-related errors.
+  - Restart the Vite dev server.
+
+### Build fails after CSS changes
+
+- If the build fails after modifying CSS, check the error message for details.
+- Common issues include syntax errors in CSS or exceeding file size limits.
+- Fix any reported issues and try rebuilding the project.
+
+### Performance issues in development
+
+- If you experience slowness in the development environment:
+  - Check if the issue is related to CSS by temporarily removing custom styles.
+  - Optimize large images or assets that may be impacting load times.
+  - Monitor the browser's performance tab for any bottlenecks.
+
+### Conflicting dependencies
+
+- If you encounter dependency conflicts after adding Bootstrap:
+  - Review the package.json file for any version mismatches.
+  - Run `npm install` to update and resolve dependencies.
+  - Consult the documentation of conflicting packages for compatibility information.
+
+### General troubleshooting tips
+
+- Always check the browser console for errors or warnings.
+- Use version control (e.g., Git) to track and revert changes if needed.
+- Consult the documentation of the tools and libraries you are using.
+- Search online for solutions to common issues or error messages.
+- If stuck, consider reaching out to the community or forums for help.
+
+## License
+
+This project is provided as-is for educational and development purposes.
+

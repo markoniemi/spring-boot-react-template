@@ -1,31 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card, Button, Alert, Spinner } from 'react-bootstrap';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from 'react-oidc-context';
 import { apiClient } from '../services/api';
 import { ItemDto } from '../types';
 import { useNavigate } from 'react-router-dom';
 
 export const Home: React.FC = () => {
-  const { isAuthenticated, token, login } = useAuth();
+  const { isAuthenticated, user, signinRedirect } = useAuth();
   const navigate = useNavigate();
   const [items, setItems] = useState<ItemDto[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isAuthenticated && token) {
+    if (isAuthenticated && user?.access_token) {
       loadItems();
     }
-  }, [isAuthenticated, token]);
+  }, [isAuthenticated, user?.access_token]);
 
   const loadItems = async () => {
-    if (!token) return;
+    if (!user?.access_token) return;
 
     setLoading(true);
     setError(null);
 
     try {
-      const data = await apiClient.getItems(token);
+      const data = await apiClient.getItems(user.access_token);
       setItems(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load items');
@@ -43,7 +43,7 @@ export const Home: React.FC = () => {
               <Card.Body>
                 <Card.Title>Welcome</Card.Title>
                 <Card.Text>Please log in to continue</Card.Text>
-                <Button variant="primary" onClick={login}>
+                <Button variant="primary" onClick={() => signinRedirect()}>
                   Login with OAuth2
                 </Button>
               </Card.Body>

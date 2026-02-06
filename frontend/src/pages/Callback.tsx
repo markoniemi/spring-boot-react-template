@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Container, Spinner } from 'react-bootstrap';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from 'react-oidc-context';
 import { useNavigate } from 'react-router-dom';
 
 export const Callback: React.FC = () => {

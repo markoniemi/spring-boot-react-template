@@ -7,14 +7,14 @@
 
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>monolith-parent</artifactId>
+        <artifactId>spring-boot-react-template</artifactId>
         <version>1.0.0</version>
     </parent>
 
     <artifactId>auth-server</artifactId>
     <packaging>jar</packaging>
 
-    <name>Auth Server</name>
+    <name>auth-server</name>
     <description>OAuth2 Authorization Server</description>
 
     <dependencies>
@@ -37,6 +37,19 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>com.google.cloud.tools</groupId>
+                <artifactId>jib-maven-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <from>
+                        <image>gcr.io/distroless/java17-debian12</image>
+                    </from>
+                    <to>
+                        <image>auth-server:latest</image>
+                    </to>
+                </configuration>
             </plugin>
         </plugins>
     </build>

@@ -6,11 +6,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>monolith-parent</artifactId>
+    <artifactId>spring-boot-react-template</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
 
-    <name>Spring Boot OAuth2 Monolith</name>
+    <name>spring-boot-react-template</name>
     <description>Multi-module Maven project with Spring Boot 3.5.6 and OAuth2</description>
 
     <parent>
@@ -34,14 +34,6 @@
         <mapstruct.version>1.5.5.Final</mapstruct.version>
         <frontend.version>1.0.0</frontend.version>
     </properties>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
-    </dependencies>
 
     <dependencyManagement>
         <dependencies>

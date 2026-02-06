@@ -7,14 +7,14 @@
 
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>monolith-parent</artifactId>
+        <artifactId>spring-boot-react-template</artifactId>
         <version>1.0.0</version>
     </parent>
 
     <artifactId>frontend</artifactId>
     <packaging>jar</packaging>
 
-    <name>Frontend - React + Vite</name>
+    <name>frontend</name>
     <description>Frontend module with React and Vite</description>
 
     <build>
@@ -31,8 +31,7 @@
                         </goals>
                         <phase>validate</phase>
                         <configuration>
-                            <nodeVersion>v20.10.0</nodeVersion>
-                            <npmVersion>10.2.3</npmVersion>
+                            <nodeVersion>v24.13.0</nodeVersion>
                         </configuration>
                     </execution>
                     <execution>

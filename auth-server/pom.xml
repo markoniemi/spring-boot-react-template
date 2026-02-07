@@ -44,12 +44,21 @@
                 <version>3.4.0</version>
                 <configuration>
                     <from>
-                        <image>gcr.io/distroless/java17-debian12</image>
+                        <image>gcr.io/distroless/java21-debian12</image>
                     </from>
                     <to>
                         <image>auth-server:latest</image>
                     </to>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>package</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>dockerBuild</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

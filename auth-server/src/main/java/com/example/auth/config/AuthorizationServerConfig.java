@@ -1,5 +1,6 @@
 package com.example.auth.config;
 
+import java.time.Duration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
@@ -12,7 +13,6 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.settings.ClientSettings;
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
-import java.time.Duration;
 
 @Configuration
 public class AuthorizationServerConfig {
@@ -28,6 +28,7 @@ public class AuthorizationServerConfig {
                 .scope("openid")
                 .scope("profile")
                 .scope("email")
+                .postLogoutRedirectUri("http://localhost:5173")
                 .clientSettings(ClientSettings.builder()
                         .requireProofKey(true)
                         .build())

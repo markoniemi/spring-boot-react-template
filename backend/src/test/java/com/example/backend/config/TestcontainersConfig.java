@@ -22,7 +22,7 @@ public class TestcontainersConfig {
                     .withExposedPorts(9000)
                     .withLogConsumer(new Slf4jLogConsumer(log))
                     .withCreateContainerCmdModifier(cmd -> cmd.withHostConfig(createPortBindings()));
-    authorizationServer.waitingFor(Wait.forHttp("/"));
+    authorizationServer.waitingFor(Wait.forHttp("/.well-known/openid-configuration"));
     authorizationServer.start();
     return authorizationServer;
   }

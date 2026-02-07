@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card, Button, Alert, Spinner } from 'react-bootstrap';
 import { useAuth } from 'react-oidc-context';
-import { itemClient } from '../services/api';
+import { itemClient } from '../services/itemClient.ts';
 import { ItemDto } from '../types';
 import { useNavigate } from 'react-router-dom';
 
@@ -31,6 +31,18 @@ export const Home: React.FC = () => {
       setError(err instanceof Error ? err.message : 'Failed to load items');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: number) => {
+    if (!user?.access_token) return;
+    if (!window.confirm('Are you sure you want to delete this item?')) return;
+
+    try {
+      await itemClient.deleteItem(id, user.access_token);
+      setItems(items.filter(item => item.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete item');
     }
   };
 
@@ -92,7 +104,7 @@ export const Home: React.FC = () => {
                     <Button variant="primary" size="sm" className="me-2" onClick={() => navigate(`/item/${item.id}`)}>
                       Edit
                     </Button>
-                    <Button variant="danger" size="sm">
+                    <Button variant="danger" size="sm" onClick={() => handleDelete(item.id)}>
                       Delete
                     </Button>
                   </div>

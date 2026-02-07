@@ -2,20 +2,21 @@ import { ItemDto } from '../types';
 
 const API_BASE_URL = '/api';
 
-export const apiClient = {
+export const itemClient = {
   async request<T>(
     endpoint: string,
     options: RequestInit & { token?: string } = {}
   ): Promise<T> {
     const { token, ...fetchOptions } = options;
 
-    const headers: HeadersInit = {
-      'Content-Type': 'application/json',
-      ...fetchOptions.headers,
-    };
+    const headers = new Headers(fetchOptions.headers);
+
+    if (!headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
 
     if (token) {
-      headers.Authorization = `Bearer ${token}`;
+      headers.set('Authorization', `Bearer ${token}`);
     }
 
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {

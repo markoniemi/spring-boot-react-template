@@ -1,9 +1,9 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from 'react-oidc-context';
 import { Container, Row, Col, Card, Button, Spinner } from 'react-bootstrap';
 import { Navigation } from './Navigation';
-import { Items } from '../pages/Items.tsx';
+import { Items } from '../pages/Items';
 import { ItemForm } from '../pages/ItemForm';
 
 export const Content: React.FC = () => {
@@ -70,7 +70,7 @@ export const Content: React.FC = () => {
                 <Route path="/item/new" element={<ItemForm />} />
                 <Route path="/item/:id" element={<ItemForm />} />
                 {/* Redirect unknown routes back to home */}
-                <Route path="*" element={<Items />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </>
     );

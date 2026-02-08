@@ -17,6 +17,7 @@ This document provides guidance for GitHub Copilot to assist in the development 
 *   **Comments**: Use javadoc sparingly, only for external IDE and for complex structures or unusual implementations.
 *   **Immutability**: Prefer immutability where possible, especially for DTOs and configuration properties. Use @Value annotation where possible.
 * Use lombok whenever possible.
+* Use constructor injection.
 
 ### TypeScript/React (Frontend)
 *   **Style Guide**: Follow the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) and the official TypeScript guidelines.
@@ -60,9 +61,9 @@ The backend is a standard Spring Boot application.
         *   For integration tests involving security, use `@SpringBootTest` and Testcontainers to provide an OAuth 2.0 authorization server.
         * Use JUnit5 asserts.
         * Use following pattern for test method names:
-          * [MethodUnderTest]
+          * `MethodUnderTest`
             * example: withdrawCash
-          * [MethodUnderTest]With[StateUnderTest][ExpectedBehavior]
+          * `MethodUnderTest`With`StateUnderTest``ExpectedBehavior`
             * example: withdrawCashWithInsufficientBalanceThrowsException
 
 ## Frontend (TypeScript & React)
@@ -88,7 +89,7 @@ The frontend is a single-page application built with React and TypeScript.
     *   **Components**: Create functional components using React Hooks. Use `.tsx` for files containing JSX.
     *   **Styling**: Use `react-bootstrap` components (e.g., `<Button>`, `<Form>`, `<Container>`) for the UI. Avoid writing custom CSS where a Bootstrap component or utility class can be used.
     *   **State Management**: For simple component state, use `useState`. For more complex global state, consider using `useContext` with `useReducer`.
-    *   **API Interaction**: Place API interaction logic in the `services/` directory. Use fetch for making requests.
+    *   **API Interaction**: Place API interaction logic in the `services/` directory. Use fetch for making requests. Use useRequest hooks in components.
     *   **Authentication**: The frontend should handle the OAuth 2.0 redirect flow. When making authenticated API calls, ensure the request includes the necessary credentials.
 
 ## Agent Profiles

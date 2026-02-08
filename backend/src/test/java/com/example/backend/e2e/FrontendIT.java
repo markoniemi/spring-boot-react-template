@@ -12,15 +12,10 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.springframework.boot.test.web.server.LocalServerPort;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class FrontendIT extends IntegrationTestBase {
-
-    @LocalServerPort
-    private int port;
-
     private WebDriver driver;
     private ItemsPage homePage;
     private LoginPage loginPage;

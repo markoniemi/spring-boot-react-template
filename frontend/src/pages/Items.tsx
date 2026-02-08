@@ -5,7 +5,7 @@ import { itemClient } from '../services/itemClient.ts';
 import { ItemDto } from '../types';
 import { useNavigate } from 'react-router-dom';
 
-export const Home: React.FC = () => {
+export const Items: React.FC = () => {
   const { isAuthenticated, user, signinRedirect } = useAuth();
   const navigate = useNavigate();
   const [items, setItems] = useState<ItemDto[]>([]);

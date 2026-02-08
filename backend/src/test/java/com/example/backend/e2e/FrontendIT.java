@@ -55,7 +55,7 @@ public class FrontendIT extends IntegrationTestBase {
         homePage.clickLogin();
         
         // 3. Login on Auth Server
-        loginPage.login("user", "password");
+        loginPage.login("admin", "admin");
         
         // 4. Add Item
         homePage.clickAddItem();

@@ -1,5 +1,6 @@
 package com.example.backend.e2e.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -36,6 +37,7 @@ public class ItemsPage extends BasePage {
     }
 
     public boolean isItemPresent(String itemName) {
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("card")));
         return itemCards.stream()
                 .anyMatch(card -> card.getText().contains(itemName));
     }
@@ -43,6 +45,7 @@ public class ItemsPage extends BasePage {
     public void deleteItem(String itemName) {
         // This is a simplified approach. In a real scenario, you'd find the specific card and its delete button.
         // For now, we'll just click the first delete button if available.
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("card")));
         if (!deleteButtons.isEmpty()) {
             deleteButtons.get(0).click();
             driver.switchTo().alert().accept();

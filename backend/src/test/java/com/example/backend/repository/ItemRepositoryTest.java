@@ -6,7 +6,6 @@ import com.example.backend.IntegrationTestBase;
 import com.example.backend.entity.Item;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.transaction.annotation.Transactional;
 
 @Transactional
@@ -24,6 +23,6 @@ class ItemRepositoryTest extends IntegrationTestBase {
 
         Item found = itemRepository.findByName(item.getName());
 
-        assertEquals(item.getName(), found.getName());
+        assertEquals(item.getName(), found.getName(), "Item name should match");
     }
 }

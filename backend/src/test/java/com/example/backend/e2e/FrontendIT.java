@@ -52,7 +52,7 @@ public class FrontendIT extends IntegrationTestBase {
     }
 
     @Test
-    void testLoginAndItemManagement() {
+    void loginAndItemManagement() {
         // 1. Navigate to Home Page
         driver.get("http://localhost:8080");
 
@@ -68,9 +68,9 @@ public class FrontendIT extends IntegrationTestBase {
         itemFormPage.submit();
 
         // 5. Verify Item Added
-        assertTrue(homePage.isItemPresent("Test Item"));
+        assertTrue(homePage.isItemPresent("Test Item"), "Item should be present after addition");
 
-        // 6. Delete Item
+        // 6. Delete Item (Cleanup)
         homePage.deleteItem("Test Item");
     }
 }

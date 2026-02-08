@@ -58,6 +58,12 @@ The backend is a standard Spring Boot application.
         *   For unit tests, use JUnit 5 and Mockito.
         *   For integration tests involving the database, use Spring Boot's test slices (`@DataJpaTest`) with an in-memory H2 database.
         *   For integration tests involving security, use `@SpringBootTest` and Testcontainers to provide an OAuth 2.0 authorization server.
+        * Use JUnit5 asserts.
+        * Use following pattern for test method names:
+          * [MethodUnderTest]
+            * example: withdrawCash
+          * [MethodUnderTest]With[StateUnderTest][ExpectedBehavior]
+            * example: withdrawCashWithInsufficientBalanceThrowsException
 
 ## Frontend (TypeScript & React)
 

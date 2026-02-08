@@ -11,8 +11,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
-import static org.assertj.core.api.Assertions.assertThat;
 
 @ExtendWith(MockitoExtension.class)
 class ItemServiceTest {
@@ -33,17 +34,17 @@ class ItemServiceTest {
     }
 
     @Test
-    void whenGetItemById_thenReturnItem() {
+    void getItemById() {
         when(itemRepository.findById(1L)).thenReturn(Optional.of(item));
         Optional<Item> found = itemService.getItemById(1L);
-        assertThat(found).isPresent();
-        assertThat(found.get().getName()).isEqualTo(item.getName());
+        assertTrue(found.isPresent(), "Item should be present");
+        assertEquals(item.getName(), found.get().getName(), "Item name should match");
     }
 
     @Test
-    void whenCreateItem_thenReturnItem() {
+    void createItem() {
         when(itemRepository.save(any(Item.class))).thenReturn(item);
         Item created = itemService.createItem(new Item());
-        assertThat(created.getName()).isEqualTo(item.getName());
+        assertEquals(item.getName(), created.getName(), "Created item name should match");
     }
 }

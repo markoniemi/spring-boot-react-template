@@ -11,7 +11,6 @@
     <packaging>pom</packaging>
 
     <name>spring-boot-react-template</name>
-    <description>Multi-module Maven project with Spring Boot 3.5.6 and OAuth2</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>

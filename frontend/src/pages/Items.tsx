@@ -6,7 +6,7 @@ import { ItemDto } from '../types';
 import { useNavigate } from 'react-router-dom';
 
 export const Items: React.FC = () => {
-  const { isAuthenticated, user, signinRedirect } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const [items, setItems] = useState<ItemDto[]>([]);
   const [loading, setLoading] = useState(false);
@@ -45,26 +45,6 @@ export const Items: React.FC = () => {
       setError(err instanceof Error ? err.message : 'Failed to delete item');
     }
   };
-
-  if (!isAuthenticated) {
-    return (
-      <Container className="mt-5">
-        <Row>
-          <Col md={6} className="mx-auto text-center">
-            <Card>
-              <Card.Body>
-                <Card.Title>Welcome</Card.Title>
-                <Card.Text>Please log in to continue</Card.Text>
-                <Button variant="primary" onClick={() => signinRedirect()}>
-                  Login with OAuth2
-                </Button>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-      </Container>
-    );
-  }
 
   return (
     <Container className="mt-5">

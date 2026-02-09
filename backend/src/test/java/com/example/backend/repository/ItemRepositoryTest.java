@@ -21,19 +21,17 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @EnableJpaRepositories(basePackages = "com.example.backend.repository")
 @EntityScan("com.example.backend.entity")
 class ItemRepositoryTest {
+  @Autowired private ItemRepository itemRepository;
 
-    @Autowired
-    private ItemRepository itemRepository;
+  @Test
+  void findByName() {
+    Item item = new Item();
+    item.setName("Test Item");
+    item.setDescription("This is a test item.");
+    itemRepository.save(item);
 
-    @Test
-    void findByName() {
-        Item item = new Item();
-        item.setName("Test Item");
-        item.setDescription("This is a test item.");
-        itemRepository.save(item);
+    Item found = itemRepository.findByName(item.getName());
 
-        Item found = itemRepository.findByName(item.getName());
-
-        assertEquals(item.getName(), found.getName(), "Item name should match");
-    }
+    assertEquals(item.getName(), found.getName(), "Item name should match");
+  }
 }

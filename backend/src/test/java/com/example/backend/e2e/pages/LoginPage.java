@@ -6,24 +6,23 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage {
+  @FindBy(name = "username")
+  private WebElement usernameInput;
 
-    @FindBy(name = "username")
-    private WebElement usernameInput;
+  @FindBy(name = "password")
+  private WebElement passwordInput;
 
-    @FindBy(name = "password")
-    private WebElement passwordInput;
+  @FindBy(css = "button[type='submit']")
+  private WebElement loginButton;
 
-    @FindBy(css = "button[type='submit']")
-    private WebElement loginButton;
+  public LoginPage(WebDriver driver) {
+    super(driver);
+  }
 
-    public LoginPage(WebDriver driver) {
-        super(driver);
-    }
-
-    public void login(String username, String password) {
-        wait.until(ExpectedConditions.visibilityOf(usernameInput));
-        usernameInput.sendKeys(username);
-        passwordInput.sendKeys(password);
-        loginButton.click();
-    }
+  public void login(String username, String password) {
+    wait.until(ExpectedConditions.visibilityOf(usernameInput));
+    usernameInput.sendKeys(username);
+    passwordInput.sendKeys(password);
+    loginButton.click();
+  }
 }

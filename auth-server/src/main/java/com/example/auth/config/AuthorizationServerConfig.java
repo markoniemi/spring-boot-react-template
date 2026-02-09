@@ -16,42 +16,38 @@ import org.springframework.security.oauth2.server.authorization.settings.TokenSe
 
 @Configuration
 public class AuthorizationServerConfig {
+  @Bean
+  public RegisteredClientRepository registeredClientRepository() {
+    RegisteredClient registeredClient =
+        RegisteredClient.withId("frontend-client")
+            .clientId("frontend-client")
+            .clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
+            .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
+            .redirectUri("http://localhost:8080/")
+            .redirectUri("http://localhost:5173/")
+            .scope("openid")
+            .scope("profile")
+            .scope("email")
+            .postLogoutRedirectUri("http://localhost:5173")
+            .postLogoutRedirectUri("http://localhost:8080")
+            .clientSettings(ClientSettings.builder().requireProofKey(true).build())
+            .tokenSettings(
+                TokenSettings.builder()
+                    .accessTokenTimeToLive(Duration.ofHours(1))
+                    .refreshTokenTimeToLive(Duration.ofDays(7))
+                    .build())
+            .build();
 
-    @Bean
-    public RegisteredClientRepository registeredClientRepository() {
-        RegisteredClient registeredClient = RegisteredClient.withId("frontend-client")
-                .clientId("frontend-client")
-                .clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
-                .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-                .redirectUri("http://localhost:8080/")
-                .redirectUri("http://localhost:5173/")
-                .scope("openid")
-                .scope("profile")
-                .scope("email")
-                .postLogoutRedirectUri("http://localhost:5173")
-                .postLogoutRedirectUri("http://localhost:8080")
-                .clientSettings(ClientSettings.builder()
-                        .requireProofKey(true)
-                        .build())
-                .tokenSettings(TokenSettings.builder()
-                        .accessTokenTimeToLive(Duration.ofHours(1))
-                        .refreshTokenTimeToLive(Duration.ofDays(7))
-                        .build())
-                .build();
+    return new InMemoryRegisteredClientRepository(registeredClient);
+  }
 
-        return new InMemoryRegisteredClientRepository(registeredClient);
-    }
+  @Bean
+  public AuthorizationServerSettings authorizationServerSettings() {
+    return AuthorizationServerSettings.builder().issuer("http://localhost:9000").build();
+  }
 
-    @Bean
-    public AuthorizationServerSettings authorizationServerSettings() {
-        return AuthorizationServerSettings.builder()
-                .issuer("http://localhost:9000")
-                .build();
-    }
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
-    }
-
+  @Bean
+  public PasswordEncoder passwordEncoder() {
+    return NoOpPasswordEncoder.getInstance();
+  }
 }

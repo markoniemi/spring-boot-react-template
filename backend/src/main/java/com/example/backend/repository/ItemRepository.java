@@ -12,5 +12,4 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
     List<Item> findAllByOrderByCreatedAtDesc();
 
     Item findByName(String name);
-
 }

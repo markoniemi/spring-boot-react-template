@@ -8,5 +8,4 @@ import org.springframework.test.context.ActiveProfiles;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 @Import(TestcontainersConfig.class)
 @ActiveProfiles("test")
-public abstract class IntegrationTestBase {
-}
+public abstract class IntegrationTestBase {}

@@ -7,30 +7,29 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ItemFormPage extends BasePage {
+  @FindBy(name = "name")
+  private WebElement nameInput;
 
-    @FindBy(name = "name")
-    private WebElement nameInput;
+  @FindBy(name = "description")
+  private WebElement descriptionInput;
 
-    @FindBy(name = "description")
-    private WebElement descriptionInput;
+  @FindBy(xpath = "//button[contains(text(), 'Save Item')]")
+  private WebElement saveButton;
 
-    @FindBy(xpath = "//button[contains(text(), 'Save Item')]")
-    private WebElement saveButton;
+  public ItemFormPage(WebDriver driver) {
+    super(driver);
+  }
 
-    public ItemFormPage(WebDriver driver) {
-        super(driver);
-    }
+  public void fillForm(String name, String description) {
+    wait.until(ExpectedConditions.visibilityOf(nameInput));
+    nameInput.clear();
+    nameInput.sendKeys(name);
+    descriptionInput.clear();
+    descriptionInput.sendKeys(description);
+  }
 
-    public void fillForm(String name, String description) {
-        wait.until(ExpectedConditions.visibilityOf(nameInput));
-        nameInput.clear();
-        nameInput.sendKeys(name);
-        descriptionInput.clear();
-        descriptionInput.sendKeys(description);
-    }
-
-    public void submit() {
-        saveButton.click();
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("card")));
-    }
+  public void submit() {
+    saveButton.click();
+    wait.until(ExpectedConditions.presenceOfElementLocated(By.className("card")));
+  }
 }

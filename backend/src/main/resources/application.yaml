@@ -9,7 +9,7 @@ spring:
       hibernate:
         format_sql: true
   datasource:
-    url: jdbc:postgresql://localhost:5432/monolith
+    url: jdbc:postgresql://localhost:5432/template
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver

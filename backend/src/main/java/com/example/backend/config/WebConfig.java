@@ -9,25 +9,16 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
 
   @Override
-  public void addResourceHandlers(@org.springframework.lang.NonNull ResourceHandlerRegistry registry) {
-//    registry.addResourceHandler("/webjars/**")
-//        .addResourceLocations("classpath:/META-INF/resources/webjars/");
-
-    // Serve frontend assets from the root as well
-    registry.addResourceHandler("/**")
+  public void addResourceHandlers(
+      @org.springframework.lang.NonNull ResourceHandlerRegistry registry) {
+    registry
+        .addResourceHandler("/**")
         .addResourceLocations("classpath:/META-INF/resources/webjars/frontend/1.0.0/");
   }
 
   @Override
-  public void addViewControllers(@org.springframework.lang.NonNull ViewControllerRegistry registry) {
-    // Forward the root path to index.html
+  public void addViewControllers(
+      @org.springframework.lang.NonNull ViewControllerRegistry registry) {
     registry.addViewController("/").setViewName("forward:/index.html");
-
-    // Support SPA routing: forward all non-file paths to index.html
-    // This handles routes like /callback, /items, etc.
-//    registry.addViewController("/{path:[^\\.]*}")
-//        .setViewName("forward:/index.html");
-//    registry.addViewController("/**/{path:[^\\.]*}")
-//        .setViewName("forward:/index.html");
   }
 }

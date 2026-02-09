@@ -1,10 +1,12 @@
 package com.example.backend.e2e.pages;
 
 import java.time.Duration;
+import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+@Slf4j
 public abstract class BasePage {
   protected WebDriver driver;
   protected WebDriverWait wait;
@@ -19,7 +21,7 @@ public abstract class BasePage {
     try {
       Thread.sleep(ms);
     } catch (InterruptedException e) {
-      e.printStackTrace();
+      log.warn(e.getMessage(), e);
     }
   }
 }

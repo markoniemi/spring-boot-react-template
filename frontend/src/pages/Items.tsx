@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Row, Col, Card, Button, Alert, Spinner } from 'react-bootstrap';
+import { Alert, Button, Card, Col, Container, Row, Spinner } from 'react-bootstrap';
 import { useAuth } from 'react-oidc-context';
 import { itemClient } from '../services/itemClient.ts';
 import { ItemDto } from '../types';
@@ -40,7 +40,7 @@ export const Items: React.FC = () => {
 
     try {
       await itemClient.deleteItem(id, user.access_token);
-      setItems(items.filter(item => item.id !== id));
+      setItems(items.filter((item) => item.id !== id));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to delete item');
     }
@@ -81,7 +81,12 @@ export const Items: React.FC = () => {
                     Created: {new Date(item.createdAt).toLocaleDateString()}
                   </small>
                   <div className="mt-3">
-                    <Button variant="primary" size="sm" className="me-2" onClick={() => navigate(`/item/${item.id}`)}>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      className="me-2"
+                      onClick={() => navigate(`/item/${item.id}`)}
+                    >
                       Edit
                     </Button>
                     <Button variant="danger" size="sm" onClick={() => handleDelete(item.id)}>

@@ -10,7 +10,10 @@ export const itemClient = {
     return http.request<ItemDto>(`/items/${id}`, { token });
   },
 
-  async createItem(item: Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>, token: string): Promise<ItemDto> {
+  async createItem(
+    item: Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>,
+    token: string
+  ): Promise<ItemDto> {
     return http.request<ItemDto>('/items', {
       method: 'POST',
       body: JSON.stringify(item),

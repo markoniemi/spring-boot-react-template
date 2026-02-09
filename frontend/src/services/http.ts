@@ -27,11 +27,11 @@ export const http = {
       throw new Error(`API request failed: ${response.statusText}`);
     }
 
-    const contentType = response.headers.get("content-type");
-    if (contentType && contentType.indexOf("application/json") !== -1) {
-        return response.json();
+    const contentType = response.headers.get('content-type');
+    if (contentType && contentType.indexOf('application/json') !== -1) {
+      return response.json();
     }
-    
+
     return null as unknown as T;
   },
 };

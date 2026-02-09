@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navbar, Container, Button } from 'react-bootstrap';
+import { Button, Container, Navbar } from 'react-bootstrap';
 import { useAuth } from 'react-oidc-context';
 
 export const Navigation: React.FC = () => {

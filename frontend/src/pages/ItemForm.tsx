@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Alert, Button, Container, Form, Spinner } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useAuth } from 'react-oidc-context';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useAuth } from 'react-oidc-context';
 import { itemClient } from '../services/itemClient';
 import { ItemDto } from '../types';
 
@@ -19,64 +20,41 @@ export const ItemForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
   const isEditMode = !!id;
+  const token = user?.access_token;
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ItemFormData>({
-    resolver: zodResolver(itemSchema),
+  } = useForm<ItemFormData>({ resolver: zodResolver(itemSchema) });
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['item', id],
+    queryFn: () => itemClient.getItem(Number(id), token!),
+    enabled: isEditMode && !!token,
+  });
+
+  const mutation = useMutation({
+    mutationFn: (data: ItemFormData) => {
+      if (isEditMode) {
+        return itemClient.updateItem(Number(id), data, token!);
+      }
+      return itemClient.createItem(data as Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>, token!);
+    },
+    onSuccess: () => navigate('/'),
   });
 
   useEffect(() => {
-    if (isEditMode && user?.access_token) {
-      loadItem(id);
-    }
-  }, [isEditMode, id, user?.access_token]);
-
-  const loadItem = async (itemId: string) => {
-    if (!user?.access_token) return;
-
-    setLoading(true);
-    try {
-      const data = await itemClient.getItem(Number(itemId), user.access_token);
+    if (data) {
       reset(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load item');
-    } finally {
-      setLoading(false);
     }
-  };
+  }, [data, reset]);
 
-  const onSubmit = async (data: ItemFormData) => {
-    if (!user?.access_token) return;
+  const onSubmit = (data: ItemFormData) => mutation.mutate(data);
 
-    setLoading(true);
-    setError(null);
-
-    try {
-      if (isEditMode && id) {
-        await itemClient.updateItem(Number(id), data, user.access_token);
-      } else {
-        await itemClient.createItem(
-          data as Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>,
-          user.access_token
-        );
-      }
-      navigate('/');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save item');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (loading && isEditMode) {
+  if (isLoading) {
     return (
       <Container className="mt-5 text-center">
         <Spinner animation="border" />
@@ -87,7 +65,8 @@ export const ItemForm: React.FC = () => {
   return (
     <Container className="mt-5">
       <h2>{isEditMode ? 'Edit Item' : 'Add New Item'}</h2>
-      {error && <Alert variant="danger">{error}</Alert>}
+      {error && <Alert variant="danger">{(error as Error).message}</Alert>}
+      {mutation.error && <Alert variant="danger">{(mutation.error as Error).message}</Alert>}
       <Form onSubmit={handleSubmit(onSubmit)}>
         <Form.Group className="mb-3" controlId="formName">
           <Form.Label>Name</Form.Label>
@@ -110,8 +89,8 @@ export const ItemForm: React.FC = () => {
           />
         </Form.Group>
 
-        <Button variant="primary" type="submit" disabled={loading}>
-          {loading ? 'Saving...' : 'Save Item'}
+        <Button variant="primary" type="submit" disabled={mutation.isPending}>
+          {mutation.isPending ? 'Saving...' : 'Save Item'}
         </Button>
         <Button variant="secondary" className="ms-2" onClick={() => navigate('/')}>
           Cancel

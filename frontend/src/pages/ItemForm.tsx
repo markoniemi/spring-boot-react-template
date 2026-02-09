@@ -28,7 +28,9 @@ export const ItemForm: React.FC = () => {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ItemFormData>({ resolver: zodResolver(itemSchema) });
+  } = useForm<ItemFormData>({
+    resolver: zodResolver(itemSchema),
+  });
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['item', id],
@@ -41,7 +43,10 @@ export const ItemForm: React.FC = () => {
       if (isEditMode) {
         return itemClient.updateItem(Number(id), data, token!);
       }
-      return itemClient.createItem(data as Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>, token!);
+      return itemClient.createItem(
+        data as Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>,
+        token!
+      );
     },
     onSuccess: () => navigate('/'),
   });
@@ -57,7 +62,7 @@ export const ItemForm: React.FC = () => {
   if (isLoading) {
     return (
       <Container className="mt-5 text-center">
-        <Spinner animation="border" />
+        <Spinner animation="border" role="status" />
       </Container>
     );
   }

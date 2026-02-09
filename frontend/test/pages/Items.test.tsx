@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { Items } from '../../src/pages/Items';
 import { useAuth } from 'react-oidc-context';
@@ -45,6 +45,7 @@ describe('Items Component', () => {
       isAuthenticated: true,
       user: mockUser,
     });
+    window.confirm = vi.fn(() => true); // Auto-confirm deletions
   });
 
   it('renders loading state initially', async () => {
@@ -84,6 +85,29 @@ describe('Items Component', () => {
 
     await waitFor(() => {
       expect(screen.getByText('No items found')).toBeInTheDocument();
+    });
+  });
+
+  it('deletes an item when delete button is clicked', async () => {
+    const mockItems: ItemDto[] = [
+      { id: 1, name: 'Item to Delete', description: 'Desc', createdAt: new Date().toISOString() },
+    ];
+
+    vi.mocked(itemClient.getItems).mockResolvedValue(mockItems);
+    vi.mocked(itemClient.deleteItem).mockResolvedValue(undefined);
+
+    renderItems();
+
+    await waitFor(() => {
+      expect(screen.getByText('Item to Delete')).toBeInTheDocument();
+    });
+
+    const deleteButtons = screen.getAllByText('Delete');
+    fireEvent.click(deleteButtons[0]);
+
+    await waitFor(() => {
+      expect(itemClient.deleteItem).toHaveBeenCalledWith(1, 'mock-token');
+      expect(screen.queryByText('Item to Delete')).not.toBeInTheDocument();
     });
   });
 });

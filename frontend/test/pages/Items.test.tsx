@@ -5,6 +5,8 @@ import { useAuth } from 'react-oidc-context';
 import { BrowserRouter } from 'react-router-dom';
 import { itemClient } from '../../src/services/itemClient';
 
+import { ItemDto } from '../../src/types/ItemDto.ts';
+
 // Mock dependencies
 vi.mock('react-oidc-context');
 vi.mock('../../src/services/itemClient', () => ({
@@ -53,7 +55,7 @@ describe('Items Component', () => {
   });
 
   it('renders items when loaded successfully', async () => {
-    const mockItems = [
+    const mockItems: ItemDto[] = [
       { id: 1, name: 'Item 1', description: 'Desc 1', createdAt: new Date().toISOString() },
       { id: 2, name: 'Item 2', description: 'Desc 2', createdAt: new Date().toISOString() },
     ];

@@ -1,5 +1,5 @@
-import { ItemDto } from '../types';
 import { http } from './http.ts';
+import { ItemDto } from '../types/ItemDto.ts';
 
 export const itemClient = {
   async getItems(token: string): Promise<ItemDto[]> {

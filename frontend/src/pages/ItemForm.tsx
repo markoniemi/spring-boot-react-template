@@ -7,7 +7,8 @@ import { z } from 'zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useAuth } from 'react-oidc-context';
 import { itemClient } from '../services/itemClient';
-import { ItemDto } from '../types';
+
+import { ItemDto } from '../types/ItemDto.ts';
 
 const itemSchema = z.object({
   name: z.string().min(1, 'Name is required'),

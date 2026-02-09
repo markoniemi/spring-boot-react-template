@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Button, Card, Col, Container, Row, Spinner } from 'react-bootstrap';
 import { useAuth } from 'react-oidc-context';
 import { itemClient } from '../services/itemClient.ts';
-import { ItemDto } from '../types';
 import { useNavigate } from 'react-router-dom';
+import { ItemDto } from '../types/ItemDto.ts';
 
 export const Items: React.FC = () => {
   const { isAuthenticated, user } = useAuth();

@@ -1,9 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Form, Button, Alert, Spinner } from 'react-bootstrap';
+import { Alert, Button, Container, Form, Spinner } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from 'react-oidc-context';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { itemClient } from '../services/itemClient';
 import { ItemDto } from '../types';
+
+const itemSchema = z.object({
+  name: z.string().min(1, 'Name is required'),
+  description: z.string().optional(),
+});
+
+type ItemFormData = z.infer<typeof itemSchema>;
 
 export const ItemForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -11,12 +21,17 @@ export const ItemForm: React.FC = () => {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [item, setItem] = useState<Partial<ItemDto>>({
-    name: '',
-    description: '',
-  });
 
   const isEditMode = !!id;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ItemFormData>({
+    resolver: zodResolver(itemSchema),
+  });
 
   useEffect(() => {
     if (isEditMode && user?.access_token) {
@@ -30,7 +45,7 @@ export const ItemForm: React.FC = () => {
     setLoading(true);
     try {
       const data = await itemClient.getItem(Number(itemId), user.access_token);
-      setItem(data);
+      reset(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load item');
     } finally {
@@ -38,8 +53,7 @@ export const ItemForm: React.FC = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const onSubmit = async (data: ItemFormData) => {
     if (!user?.access_token) return;
 
     setLoading(true);
@@ -47,9 +61,12 @@ export const ItemForm: React.FC = () => {
 
     try {
       if (isEditMode && id) {
-        await itemClient.updateItem(Number(id), item, user.access_token);
+        await itemClient.updateItem(Number(id), data, user.access_token);
       } else {
-        await itemClient.createItem(item as Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>, user.access_token);
+        await itemClient.createItem(
+          data as Omit<ItemDto, 'id' | 'createdAt' | 'updatedAt'>,
+          user.access_token
+        );
       }
       navigate('/');
     } catch (err) {
@@ -59,12 +76,7 @@ export const ItemForm: React.FC = () => {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setItem((prev) => ({ ...prev, [name]: value }));
-  };
-
-  if (loading && isEditMode && !item.name) {
+  if (loading && isEditMode) {
     return (
       <Container className="mt-5 text-center">
         <Spinner animation="border" />
@@ -76,17 +88,16 @@ export const ItemForm: React.FC = () => {
     <Container className="mt-5">
       <h2>{isEditMode ? 'Edit Item' : 'Add New Item'}</h2>
       {error && <Alert variant="danger">{error}</Alert>}
-      <Form onSubmit={handleSubmit}>
+      <Form onSubmit={handleSubmit(onSubmit)}>
         <Form.Group className="mb-3" controlId="formName">
           <Form.Label>Name</Form.Label>
           <Form.Control
             type="text"
             placeholder="Enter item name"
-            name="name"
-            value={item.name || ''}
-            onChange={handleChange}
-            required
+            {...register('name')}
+            isInvalid={!!errors.name}
           />
+          <Form.Control.Feedback type="invalid">{errors.name?.message}</Form.Control.Feedback>
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formDescription">
@@ -95,9 +106,7 @@ export const ItemForm: React.FC = () => {
             as="textarea"
             rows={3}
             placeholder="Enter item description"
-            name="description"
-            value={item.description || ''}
-            onChange={handleChange}
+            {...register('description')}
           />
         </Form.Group>
 

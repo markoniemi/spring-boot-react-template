@@ -14,24 +14,18 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(IllegalArgumentException.class)
   public ResponseEntity<ErrorDto> handleIllegalArgumentException(IllegalArgumentException ex) {
     log.warn("IllegalArgumentException: {}", ex.getMessage());
-    return ResponseEntity.status(HttpStatus.NOT_FOUND)
-        .body(new ErrorDto("Not Found", ex.getMessage()));
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ErrorDto.of(ex));
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<ErrorDto> handleValidationException(MethodArgumentNotValidException ex) {
     log.warn("Validation failed: {}", ex.getMessage());
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-        .body(
-            new ErrorDto(
-                "Validation Error",
-                ex.getBindingResult().getAllErrors().getFirst().getDefaultMessage()));
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ErrorDto.of(ex));
   }
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<ErrorDto> handleGenericException(Exception ex) {
     log.error("Unhandled exception: ", ex);
-    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .body(new ErrorDto("Internal Server Error", ex.getMessage()));
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ErrorDto.of(ex));
   }
 }

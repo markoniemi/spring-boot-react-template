@@ -1,50 +1,41 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Alert, Button, Card, Col, Container, Row, Spinner } from 'react-bootstrap';
 import { useAuth } from 'react-oidc-context';
-import { itemClient } from '../services/itemClient.ts';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { ItemDto } from '../types/ItemDto.ts';
+import { itemClient } from '../services/itemClient';
 
 export const Items: React.FC = () => {
-  const { isAuthenticated, user } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [items, setItems] = useState<ItemDto[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const token = user?.access_token;
 
-  useEffect(() => {
-    if (isAuthenticated && user?.access_token) {
-      loadItems();
-    }
-  }, [isAuthenticated, user?.access_token]);
+  const {
+    data: items = [],
+    isLoading,
+    error: fetchError,
+  } = useQuery({
+    queryKey: ['items'],
+    queryFn: () => itemClient.getItems(token!),
+    enabled: !!token,
+  });
 
-  const loadItems = async () => {
-    if (!user?.access_token) return;
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => itemClient.deleteItem(id, token!),
+    onSuccess: () => {
+      // Invalidate the query to refetch the list after a successful deletion
+      queryClient.invalidateQueries({ queryKey: ['items'] });
+    },
+  });
 
-    setLoading(true);
-    setError(null);
-
-    try {
-      const data = await itemClient.getItems(user.access_token);
-      setItems(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load items');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDelete = async (id: number) => {
-    if (!user?.access_token) return;
-    if (!window.confirm('Are you sure you want to delete this item?')) return;
-
-    try {
-      await itemClient.deleteItem(id, user.access_token);
-      setItems(items.filter((item) => item.id !== id));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to delete item');
+  const handleDelete = (id: number) => {
+    if (window.confirm('Are you sure you want to delete this item?')) {
+      deleteMutation.mutate(id);
     }
   };
+
+  const error = fetchError || deleteMutation.error;
 
   return (
     <Container className="mt-5">
@@ -59,9 +50,11 @@ export const Items: React.FC = () => {
         </Col>
       </Row>
 
-      {error && <Alert variant="danger">{error}</Alert>}
+      {error && (
+        <Alert variant="danger">{(error as Error).message || 'An error occurred'}</Alert>
+      )}
 
-      {loading ? (
+      {isLoading ? (
         <div className="text-center">
           <Spinner animation="border" role="status">
             <span className="visually-hidden">Loading...</span>
@@ -89,7 +82,12 @@ export const Items: React.FC = () => {
                     >
                       Edit
                     </Button>
-                    <Button variant="danger" size="sm" onClick={() => handleDelete(item.id)}>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      onClick={() => handleDelete(item.id)}
+                      disabled={deleteMutation.isPending}
+                    >
                       Delete
                     </Button>
                   </div>

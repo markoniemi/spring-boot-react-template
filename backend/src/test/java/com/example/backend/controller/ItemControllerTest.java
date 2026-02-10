@@ -17,11 +17,8 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 
 @WebMvcTest
 class ItemControllerTest {
-
   @Autowired private WebTestClient webTestClient;
-
   @MockitoBean private ItemService itemService;
-
   @MockitoBean private ItemMapper itemMapper;
 
   @Test

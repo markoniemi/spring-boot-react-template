@@ -1,11 +1,12 @@
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Items } from '../../src/pages/Items';
 import { useAuth } from 'react-oidc-context';
 import { BrowserRouter } from 'react-router-dom';
 import { itemClient } from '../../src/services/itemClient';
 
 import { ItemDto } from '../../src/types/ItemDto.ts';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // Mock dependencies
 vi.mock('react-oidc-context');
@@ -20,16 +21,25 @@ const mockNavigate = vi.fn();
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom');
   return {
-    ...actual,
+    ...(actual as any),
     useNavigate: () => mockNavigate,
   };
+});
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+    },
+  },
 });
 
 function renderItems() {
   render(
-    <BrowserRouter>
-      <Items />
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Items />
+      </BrowserRouter>
+    </QueryClientProvider>
   );
 }
 
@@ -46,6 +56,7 @@ describe('Items Component', () => {
       user: mockUser,
     });
     window.confirm = vi.fn(() => true); // Auto-confirm deletions
+    queryClient.clear();
   });
 
   it('renders loading state initially', async () => {
@@ -93,21 +104,26 @@ describe('Items Component', () => {
       { id: 1, name: 'Item to Delete', description: 'Desc', createdAt: new Date().toISOString() },
     ];
 
-    vi.mocked(itemClient.getItems).mockResolvedValue(mockItems);
+    vi.mocked(itemClient.getItems)
+      .mockResolvedValueOnce(mockItems) // For initial fetch
+      .mockResolvedValueOnce([]); // For refetch after deletion
+
     vi.mocked(itemClient.deleteItem).mockResolvedValue(undefined);
 
     renderItems();
 
-    await waitFor(() => {
-      expect(screen.getByText('Item to Delete')).toBeInTheDocument();
-    });
+    // Wait for the item to appear
+    await screen.findByText('Item to Delete');
 
-    const deleteButtons = screen.getAllByText('Delete');
-    fireEvent.click(deleteButtons[0]);
+    // There is only one item, so only one delete button
+    fireEvent.click(screen.getByText('Delete'));
 
+    // Wait for the item to be removed from the document
     await waitFor(() => {
-      expect(itemClient.deleteItem).toHaveBeenCalledWith(1, 'mock-token');
       expect(screen.queryByText('Item to Delete')).not.toBeInTheDocument();
     });
+
+    // Verify that the delete function was called
+    expect(itemClient.deleteItem).toHaveBeenCalledWith(1, 'mock-token');
   });
 });

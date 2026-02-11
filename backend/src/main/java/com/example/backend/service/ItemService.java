@@ -2,35 +2,42 @@ package com.example.backend.service;
 
 import com.example.backend.entity.Item;
 import com.example.backend.repository.ItemRepository;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.Validate;
+import org.example.log.InterfaceLog;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
+@InterfaceLog
 public class ItemService {
   private final ItemRepository itemRepository;
 
-  public Item createItem(Item item) {
-    log.debug("Creating item: {}", item.getName());
+  @InterfaceLog
+  public Item createItem(@Valid Item item) {
+    Validate.isTrue(itemRepository.findByName(item.getName()) == null, "existing.item.name");
     return itemRepository.save(item);
   }
 
-  public Optional<Item> getItemById(Long id) {
-    log.debug("Fetching item with id: {}", id);
+  @InterfaceLog
+  public Optional<Item> getItemById(@NotNull Long id) {
     return itemRepository.findById(id);
   }
 
+  @InterfaceLog
   public List<Item> getAllItems() {
-    log.debug("Fetching all items");
     return itemRepository.findAllByOrderByCreatedAtDesc();
   }
 
-  public Item updateItem(Long id, Item item) {
-    log.debug("Updating item with id: {}", id);
+  @InterfaceLog
+  public Item updateItem(@NotNull Long id,@Valid Item item) {
+    Validate.isTrue(itemRepository.findByName(item.getName()) != null, "existing.item.name");
     return itemRepository
         .findById(id)
         .map(
@@ -42,8 +49,8 @@ public class ItemService {
         .orElseThrow(() -> new IllegalArgumentException("Item not found: " + id));
   }
 
-  public void deleteItem(Long id) {
-    log.debug("Deleting item with id: {}", id);
+  @InterfaceLog
+  public void deleteItem(@NotNull Long id) {
     itemRepository.deleteById(id);
   }
 }

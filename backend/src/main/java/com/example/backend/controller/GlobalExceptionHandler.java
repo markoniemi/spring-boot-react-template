@@ -1,6 +1,7 @@
 package com.example.backend.controller;
 
 import com.example.backend.dto.ErrorDto;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,13 +15,20 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(IllegalArgumentException.class)
   public ResponseEntity<ErrorDto> handleIllegalArgumentException(IllegalArgumentException ex) {
     log.warn("IllegalArgumentException: {}", ex.getMessage());
-    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ErrorDto.of(ex));
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ErrorDto.of(ex));
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<ErrorDto> handleValidationException(MethodArgumentNotValidException ex) {
     log.warn("Validation failed: {}", ex.getMessage());
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ErrorDto.of(ex));
+  }
+
+  @ExceptionHandler(ConstraintViolationException.class)
+  public ResponseEntity<ErrorDto> handleConstraintViolationException(
+      ConstraintViolationException exception) {
+    log.warn("ConstraintViolationException: {}", exception.getMessage());
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ErrorDto.of(exception));
   }
 
   @ExceptionHandler(Exception.class)

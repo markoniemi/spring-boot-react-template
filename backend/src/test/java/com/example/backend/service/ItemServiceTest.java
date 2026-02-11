@@ -23,9 +23,8 @@ class ItemServiceTest {
 
   @BeforeEach
   void setUp() {
-    item = new Item();
+    item = new Item("Test Item");
     item.setId(1L);
-    item.setName("Test Item");
   }
 
   @Test

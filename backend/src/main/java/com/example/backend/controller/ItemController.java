@@ -3,11 +3,9 @@ package com.example.backend.controller;
 import com.example.backend.dto.ItemDto;
 import com.example.backend.mapper.ItemMapper;
 import com.example.backend.service.ItemService;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.log.InterfaceLog;
@@ -30,7 +28,7 @@ public class ItemController {
 
   @GetMapping("/{id}")
   @InterfaceLog
-  public ItemDto getItemById(@PathVariable @NotNull Long id) {
+  public ItemDto getItemById(@PathVariable("id") Long id) {
     return itemService
         .getItemById(id)
         .map(itemMapper::toDto)
@@ -45,13 +43,13 @@ public class ItemController {
 
   @PutMapping("/{id}")
   @InterfaceLog
-  public ItemDto updateItem(@PathVariable @NotNull Long id, @RequestBody ItemDto itemDto) {
+  public ItemDto updateItem(@PathVariable Long id, @RequestBody ItemDto itemDto) {
     return itemMapper.toDto(itemService.updateItem(id, itemMapper.toEntity(itemDto)));
   }
 
   @DeleteMapping("/{id}")
   @InterfaceLog
-  public void deleteItem(@PathVariable @NotNull Long id) {
+  public void deleteItem(@PathVariable Long id) {
     itemService.deleteItem(id);
   }
 }

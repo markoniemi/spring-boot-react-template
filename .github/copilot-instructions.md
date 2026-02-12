@@ -36,8 +36,9 @@ This document provides guidance for GitHub Copilot to assist in the development 
 * **Error Handling**: Implement proper error handling for asynchronous operations, using try/catch blocks or error boundaries as appropriate.
 * **Testing**: Write unit tests for components and hooks using React Testing Library and Vitest.
 * **Accessibility**: Follow accessibility best practices, including using semantic HTML and ARIA attributes where necessary.
-* **State Management**: Use React's built-in state management (useState, useContext) or libraries like Redux or Zustand for complex state needs.
-* **API Integration**: Use Fetch API for making HTTP requests, and handle loading and error states appropriately.
+* **State Management**: Use React's built-in state management (useState, useContext).
+* **API Integration**: Use Fetch API for making HTTP requests, and handle loading and error states appropriately. Use useQuery for api calls. 
+* **Validation**: Use Zod and react hook form for validation.
 * **Dependencies**: Keep dependencies up to date and avoid unnecessary packages to minimize bundle size.
 
 ## Backend (Java & Spring Boot)

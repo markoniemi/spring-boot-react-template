@@ -4,6 +4,11 @@ export interface RequestOptions extends RequestInit {
   token?: string;
 }
 
+export interface ErrorDto {
+  message: string;
+  errors?: Record<string, string>;
+}
+
 export const http = {
   async request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
     const { token, ...fetchOptions } = options;
@@ -24,6 +29,11 @@ export const http = {
     });
 
     if (!response.ok) {
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.indexOf('application/json') !== -1) {
+        const errorData = (await response.json()) as ErrorDto;
+        throw new Error(errorData.message || `API request failed: ${response.statusText}`);
+      }
       throw new Error(`API request failed: ${response.statusText}`);
     }
 

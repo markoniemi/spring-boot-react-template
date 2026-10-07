@@ -78,7 +78,14 @@ The template has its own `auth-server` module (`auth-server:latest` image, `admi
 
 ### 10. Frontend served from a versioned WebJar path
 
-`backend/src/main/java/com/example/backend/config/WebConfig.java:16` hardcodes `webjars/frontend/1.0.0/`. Covered by dynamic-form Todo item 5 (package frontend into `classpath:/static/` as in dynamic-form commit `fc1dcca`). Update `.claude/CLAUDE.md` and the `frontend` skill afterwards.
+`backend/src/main/java/com/example/backend/config/WebConfig.java:16` hardcodes `webjars/frontend/1.0.0/`, so every frontend version bump breaks static resource serving.
+
+**Fix:** port dynamic-form commit `fc1dcca`:
+- `frontend/pom.xml`: package the build output into `classpath:/static/` instead of the WebJar path; remove the assembly plugin
+- `backend/pom.xml`: remove `webjars-locator-core`
+- `WebConfig`: drop the versioned resource handler and the `/` forward (Spring Boot serves `static/index.html` automatically); keep only the client-side route fallback if needed
+- `SecurityConfig`: remove the `/webjars/**` permit
+- Update `.claude/CLAUDE.md`, the `frontend` skill and README, which describe WebJar packaging
 
 ### 11. Hardcoded CORS origins
 

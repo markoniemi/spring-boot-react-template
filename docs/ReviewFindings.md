@@ -98,3 +98,15 @@ Use dynamic-form frontend test as an example.
 ### 13. Add toDtoList in ItemMapper
 
 Add toDtoList in ItemMapper and use it in controller.
+
+### 14. Improve frontend unit tests
+
+Look at unit tests in dynamic-form. Add withContent and withUser and withMockNavigate helpers.
+
+### 15. Reduce dependencies
+
+Remove obsolete dependencies and remove dependencies that come from other dependencies.
+
+### 16. Create plan for updating dependencies and plugins
+
+Frontend plugin is outdated. Jar and assembly plugins will be removed when frontend packaging is changed.

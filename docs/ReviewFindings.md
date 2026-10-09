@@ -90,3 +90,11 @@ The template has its own `auth-server` module (`auth-server:latest` image, `admi
 ### 11. Hardcoded CORS origins
 
 `SecurityConfig.corsConfigurationSource()` hardcodes `localhost` origins. Move them to configuration properties so deployments can override them.
+
+### 12. Replace selenium frontend tests with playwright tests
+
+Use dynamic-form frontend test as an example.
+
+### 13. Add toDtoList in ItemMapper
+
+Add toDtoList in ItemMapper and use it in controller.

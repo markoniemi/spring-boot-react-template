@@ -42,7 +42,7 @@ Do NOT rewrite whole file. Propose targeted edits only.
 ### Security & Validation
 - [ ] `/api/**` requires authentication; role checks with `@PreAuthorize`
 - [ ] Input validated with Jakarta Validation; validation conditions not inverted
-- [ ] No sensitive data logged (check `@InterfaceLog` parameters)
+- [ ] No sensitive data logged (check log statements and exception messages)
 
 ### Testing
 - [ ] JUnit 5 + Mockito for unit tests; `@DataJpaTest` for repositories; WebTestClient for controllers

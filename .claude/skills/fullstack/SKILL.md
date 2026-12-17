@@ -68,7 +68,7 @@ Backend: JWT validated by the resource server configuration; no manual token par
 Backend
 - [ ] Entity / repository changes
 - [ ] DTO with validation annotations; MapStruct mapping
-- [ ] Service method throws only standard exceptions; `@InterfaceLog`
+- [ ] Service method throws only standard exceptions
 - [ ] Controller method delegates to service
 - [ ] Exception mapping in `GlobalExceptionHandler` covers new error cases
 - [ ] Service unit test and controller test

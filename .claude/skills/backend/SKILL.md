@@ -14,7 +14,7 @@ description: Use when working on the backend module — Spring Boot REST control
 - Spring Boot 3.5, Java 21
 - Spring Web, Spring Security OAuth2 Resource Server, Spring Data JPA (Hibernate)
 - PostgreSQL (default), H2 (`dev` and `test` profiles)
-- MapStruct, Lombok, Apache Commons Lang, interface-log (`@InterfaceLog`)
+- MapStruct, Lombok, Apache Commons Lang
 - Tests: JUnit 5, Mockito, `@DataJpaTest`, WebTestClient, Testcontainers, Selenium
 
 ## Project Structure
@@ -55,7 +55,7 @@ mvn verify                                                   # + integration tes
 - **Controllers** under `@RequestMapping("/api/...")` only delegate; services hold business logic
 - **Validation**: Jakarta Validation on DTOs (`@Valid` on `@RequestBody`) and service parameters
 - **Errors**: services throw standard Java exceptions (`IllegalArgumentException`, Commons `Validate`); never `ResponseStatusException`. `GlobalExceptionHandler` maps them centrally to `ErrorDto`
-- **Logging**: `@InterfaceLog` on controllers and services; SLF4J via Lombok `@Slf4j`; never log secrets
+- **Logging**: SLF4J via Lombok `@Slf4j`; never log secrets
 - **Security**: `/api/**` authenticated in `SecurityConfig`; use `@PreAuthorize` for role checks
 
 ## Clean Code and Effective Java

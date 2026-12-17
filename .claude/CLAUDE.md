@@ -30,7 +30,7 @@ Monolithic application: the Spring Boot backend serves both the REST API and the
 - **frontend** — React 19 + TypeScript + Vite SPA, built by `frontend-maven-plugin` and packaged as a WebJar
 - **backend** — Spring Boot REST API and OAuth2 resource server (port 8080, `/api/**`), PostgreSQL with H2 for dev/tests; serves the WebJar
 
-Stack: Spring Boot 3.5, Java 21, Spring Data JPA, MapStruct, Lombok, [interface-log](../../interface-log) for method call logging, react-query, react-hook-form + zod, react-oidc-context, react-bootstrap.
+Stack: Spring Boot 3.5, Java 21, Spring Data JPA, MapStruct, Lombok, react-query, react-hook-form + zod, react-oidc-context, react-bootstrap.
 
 ### Key Architectural Patterns
 
